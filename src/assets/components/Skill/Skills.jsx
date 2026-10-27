@@ -9,9 +9,16 @@ import {
   FaDocker,
   FaGitAlt,
   FaAws,
+  FaPython,
+  FaMicrosoft,
 } from "react-icons/fa";
 
-import { SiPhp, SiMysql, SiGithub } from "react-icons/si";
+import {
+  SiPhp,
+  SiMysql,
+  SiGithub,
+  SiDotnet,
+} from "react-icons/si";
 
 const iconMap = {
   FaHtml5,
@@ -19,60 +26,161 @@ const iconMap = {
   FaJs,
   FaReact,
   FaLaravel,
-  FaGitAlt,
-  SiPhp,
   FaDocker,
+  FaGitAlt,
   FaAws,
+  FaPython,
+  FaMicrosoft,
+  SiPhp,
   SiMysql,
   SiGithub,
+  SiDotnet,
 };
 
 const skills = [
-  { id: "html", name: "HTML5", icon: "FaHtml5", level: 95, color: "#e34f26" },
-  { id: "css", name: "CSS3", icon: "FaCss3Alt", level: 90, color: "#1572b6" },
-  { id: "javascript", name: "JavaScript", icon: "FaJs", level: 85, color: "#f7df1e" },
-  { id: "react", name: "React", icon: "FaReact", level: 85, color: "#61dafb" },
-  { id: "laravel", name: "Laravel", icon: "FaLaravel", level: 80, color: "#ff2d20" },
-  { id: "php", name: "PHP", icon: "SiPhp", level: 80, color: "#777bb4" },
-  { id: "mysql", name: "MySQL", icon: "SiMysql", level: 75, color: "#4479a1" },
-    { id: "aws", name: "aws", icon: "FaAws", level: 85, color: "#7092de" },
-    { id: "docker", name: "docker", icon: "FaDocker", level: 85, color: "#7092de" },
-
-  { id: "git", name: "Git", icon: "FaGitAlt", level: 85, color: "#f05032" },
+  {
+    id: 1,
+    name: "HTML5",
+    icon: "FaHtml5",
+    level: 95,
+    color: "#E34F26",
+  },
+  {
+    id: 2,
+    name: "CSS3",
+    icon: "FaCss3Alt",
+    level: 90,
+    color: "#1572B6",
+  },
+  {
+    id: 3,
+    name: "JavaScript",
+    icon: "FaJs",
+    level: 85,
+    color: "#F7DF1E",
+  },
+  {
+    id: 4,
+    name: "React",
+    icon: "FaReact",
+    level: 85,
+    color: "#61DAFB",
+  },
+  {
+    id: 5,
+    name: "PHP",
+    icon: "SiPhp",
+    level: 80,
+    color: "#777BB4",
+  },
+  {
+    id: 6,
+    name: "Laravel",
+    icon: "FaLaravel",
+    level: 80,
+    color: "#FF2D20",
+  },
+  {
+    id: 7,
+    name: "MySQL",
+    icon: "SiMysql",
+    level: 75,
+    color: "#4479A1",
+  },
+  {
+    id: 8,
+    name: "Python",
+    icon: "FaPython",
+    level: 65,
+    color: "#3776AB",
+  },
+  {
+    id: 9,
+    name: "C#",
+    icon: "",
+    level: 65,
+    color: "#68217A",
+  },
+  {
+    id: 10,
+    name: ".NET",
+    icon: "SiDotnet",
+    level: 65,
+    color: "#512BD4",
+  },
+  {
+    id: 11,
+    name: "Docker",
+    icon: "FaDocker",
+    level: 65,
+    color: "#2496ED",
+  },
+  {
+    id: 12,
+    name: "AWS",
+    icon: "FaAws",
+    level: 65,
+    color: "#FF9900",
+  },
+  {
+    id: 13,
+    name: "Git",
+    icon: "FaGitAlt",
+    level: 80,
+    color: "#F05032",
+  },
+  {
+    id: 14,
+    name: "GitHub",
+    icon: "SiGithub",
+    level: 85,
+    color: "#FFFFFF",
+  },
 ];
 
-const Skills = () => {
+function Skills() {
   return (
-    <section className="skills" id="skills">
-      <div className="container">
-        <h2>Skills</h2>
-<br></br>
+    <section className="skills-section" id="skills">
+      <div className="skills-container">
+        <h2 className="skills-title">Skills</h2>
+
+        <p className="skills-description">
+          Technologies and tools I use to build modern web applications
+          and software solutions.
+        </p>
+
         <div className="skills-grid">
           {skills.map((skill) => {
             const Icon = iconMap[skill.icon];
 
             return (
               <div className="skill-card" key={skill.id}>
-                <div className="skill-header">
-                  <div className="skill-icon" style={{ color: skill.color }}>
-                    {Icon ? <Icon /> : null}
-                  </div>
-
-                  <div className="skill-info">
-                    <h3>{skill.name}</h3>
-                    <span>{skill.level}%</span>
-                  </div>
+                <div
+                  className="skill-icon"
+                  style={{ color: skill.color }}
+                >
+                  {Icon ? (
+                    <Icon />
+                  ) : (
+                    <span className="skill-text-icon">
+                      {skill.name === "C#" ? "C#" : ".NET"}
+                    </span>
+                  )}
                 </div>
 
-                <div className="progress">
+                <h3>{skill.name}</h3>
+
+                <div className="skill-progress">
                   <div
-                    className="progress-fill"
+                    className="skill-progress-bar"
                     style={{
                       width: `${skill.level}%`,
-                      background: skill.color,
+                      backgroundColor: skill.color,
                     }}
-                  ></div>
+                  />
                 </div>
+
+                <span className="skill-level">{skill.level}%</span>
               </div>
             );
           })}
@@ -80,6 +188,6 @@ const Skills = () => {
       </div>
     </section>
   );
-};
+}
 
 export default Skills;
