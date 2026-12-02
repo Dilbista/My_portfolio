@@ -1,5 +1,4 @@
-name: Deploy React App to EC2
-
+name: Deploy my portfolio
 on:
   push:
     branches:
